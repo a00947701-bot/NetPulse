@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetPulse • Internet Speed Test</title>
+    <meta name="description" content="NetPulse lets you measure download speed, upload speed, latency, jitter, and network health in your browser." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell" data-theme="dark">
+      <header class="topbar" role="banner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">N</div>
+          <div>
+            <h1>NetPulse</h1>
+            <p>Internet Speed Test</p>
+          </div>
+        </div>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <button class="nav-link active" data-panel="dashboard">Home</button>
+          <button class="nav-link" data-panel="history">History</button>
+          <button class="nav-link" data-panel="about">About</button>
+          <button class="nav-link" data-panel="settings">Settings</button>
+        </nav>
+        <div class="topbar-actions">
+          <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+          <button id="mobile-menu-toggle" aria-label="Open menu">☰</button>
+        </div>
+      </header>
+
+      <aside class="mobile-menu" aria-hidden="true">
+        <button class="mobile-menu-close" aria-label="Close menu">✕</button>
+        <button class="mobile-nav-link active" data-panel="dashboard">Home</button>
+        <button class="mobile-nav-link" data-panel="history">History</button>
+        <button class="mobile-nav-link" data-panel="about">About</button>
+        <button class="mobile-nav-link" data-panel="settings">Settings</button>
+      </aside>
+
+      <main class="main-content">
+        <section class="hero-panel" id="dashboard" tabindex="-1">
+          <div class="hero-copy">
+            <span class="eyebrow">NetPulse</span>
+            <h2>Test Your Internet Speed</h2>
+            <p>Measure your connection speed, latency, and stability in seconds.</p>
+          </div>
+          <div class="hero-gauge-card">
+            <div class="gauge-wrapper" aria-live="polite" aria-label="Speed gauge">
+              <svg id="speed-gauge" viewBox="0 0 320 320" role="img" aria-labelledby="gaugeTitle gaugeValue">
+                <defs>
+                  <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#48c6ef" />
+                    <stop offset="100%" stop-color="#7367f0" />
+                  </linearGradient>
+                </defs>
+                <circle class="gauge-track" cx="160" cy="160" r="130" />
+                <path id="gauge-arc" class="gauge-arc" d="" />
+                <g id="gauge-markings"></g>
+                <g class="gauge-needle" id="gauge-needle">
+                  <line x1="160" y1="160" x2="160" y2="40" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+                  <circle cx="160" cy="160" r="12" fill="#fff" />
+                </g>
+                <text x="160" y="152" class="gauge-value" id="gaugeValue">0 Mbps</text>
+                <text x="160" y="188" class="gauge-label" id="gaugeStage">Idle</text>
+              </svg>
+            </div>
+            <div class="hero-controls">
+              <button id="start-test" class="primary-button">START TEST</button>
+              <button id="cancel-test" class="secondary-button hidden">CANCEL TEST</button>
+              <div class="status-row" aria-live="polite" id="status-message">Ready to test your connection.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Live metrics">
+          <article class="metric-card">
+            <h3>Download</h3>
+            <p><span id="download-value">0.00</span> Mbps</p>
+          </article>
+          <article class="metric-card">
+            <h3>Upload</h3>
+            <p><span id="upload-value">0.00</span> Mbps</p>
+          </article>
+          <article class="metric-card">
+            <h3>Ping</h3>
+            <p><span id="ping-value">0</span> ms</p>
+          </article>
+          <article class="metric-card">
+            <h3>Jitter</h3>
+            <p><span id="jitter-value">0</span> ms</p>
+          </article>
+        </section>
+
+        <section class="graph-panel" aria-label="Live speed graph">
+          <div class="panel-heading">
+            <h3>Live Speed Graph</h3>
+            <p>Download and upload measurements over time.</p>
+          </div>
+          <canvas id="live-graph" width="940" height="320" aria-label="Speed graph"></canvas>
+        </section>
+
+        <section class="result-panel" id="result-panel" aria-live="polite">
+          <div class="result-card hidden" id="results-card">
+            <div class="result-header">
+              <span>TEST COMPLETE</span>
+              <div class="quality-badge" id="quality-badge">Excellent</div>
+            </div>
+            <div class="result-grid">
+              <div>
+                <strong>Download</strong>
+                <span id="result-download">0.00 Mbps</span>
+              </div>
+              <div>
+                <strong>Upload</strong>
+                <span id="result-upload">0.00 Mbps</span>
+              </div>
+              <div>
+                <strong>Ping</strong>
+                <span id="result-ping">0 ms</span>
+              </div>
+              <div>
+                <strong>Jitter</strong>
+                <span id="result-jitter">0 ms</span>
+              </div>
+            </div>
+            <div class="result-info">
+              <div>
+                <strong>Test server</strong>
+                <span id="result-server">NetPulse Server</span>
+              </div>
+              <div>
+                <strong>Location</strong>
+                <span id="result-location">Global CDN</span>
+              </div>
+              <div>
+                <strong>Duration</strong>
+                <span id="result-duration">0.0s</span>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button id="test-again" class="secondary-button">TEST AGAIN</button>
+              <button id="copy-results" class="secondary-button">COPY RESULTS</button>
+              <button id="share-results" class="secondary-button">SHARE</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="details-panel">
+          <div class="server-card">
+            <h3>Server Information</h3>
+            <div class="info-list">
+              <div><span>Server</span><strong id="server-name">NetPulse Server</strong></div>
+              <div><span>Location</span><strong id="server-location">Global CDN</strong></div>
+              <div><span>Endpoint</span><strong id="server-endpoint">/api</strong></div>
+              <div><span>Status</span><strong id="server-status">Ready</strong></div>
+            </div>
+          </div>
+          <div class="network-card">
+            <h3>Network Snapshot</h3>
+            <div class="info-list">
+              <div><span>IP</span><strong id="network-ip">-</strong></div>
+              <div><span>Connection</span><strong id="network-type">-</strong></div>
+              <div><span>Browser</span><strong id="network-browser">-</strong></div>
+              <div><span>OS</span><strong id="network-os">-</strong></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel-hidden" id="history" tabindex="-1">
+        <div class="panel-heading">
+          <h2>History</h2>
+          <p>Saved tests from this browser.</p>
+        </div>
+        <div class="history-actions">
+          <button id="clear-history" class="secondary-button">Clear history</button>
+          <select id="history-sort" aria-label="Sort history">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+        <div id="history-list" class="history-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel-hidden" id="about" tabindex="-1">
+        <div class="panel-heading">
+          <h2>About NetPulse</h2>
+          <p>NetPulse is a browser-based internet connection testing tool designed to measure download speed, upload speed, latency, and connection stability.</p>
+        </div>
+        <div class="about-grid">
+          <article>
+            <h3>How it works</h3>
+            <p>The application performs multiple ping requests, downloads test payloads from the server, and uploads generated binary data. It measures bytes, timing, and transfer rate to compute Mbps values.</p>
+          </article>
+          <article>
+            <h3>Privacy</h3>
+            <p>Test history is stored locally in your browser. The app only uses IP/network information required for the test and does not collect unnecessary personal data.</p>
+          </article>
+          <article>
+            <h3>Technology</h3>
+            <p>Built with vanilla HTML, CSS, and JavaScript on the frontend, and Node.js with Express on the backend. It uses Fetch API, AbortController, and Canvas for visualizations.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel-hidden" id="settings" tabindex="-1">
+        <div class="panel-heading">
+          <h2>Settings</h2>
+          <p>Customize theme, test duration, and history behavior.</p>
+        </div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <label for="theme-select">Theme</label>
+            <select id="theme-select">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </div>
+          <div class="settings-card">
+            <label for="duration-select">Preferred test duration</label>
+            <select id="duration-select">
+              <option value="10">Fast (10s)</option>
+              <option value="18" selected>Balanced (18s)</option>
+              <option value="28">Extended (28s)</option>
+            </select>
+          </div>
+          <div class="settings-card">
+            <label for="motion-toggle">Reduced motion</label>
+            <input type="checkbox" id="motion-toggle" />
+          </div>
+          <div class="settings-card">
+            <label>History storage</label>
+            <p>History stays in localStorage and can be cleared safely.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>NetPulse © 2026 — Fast, private, browser-based speed testing.</p>
+      </footer>
+    </div>
+
+    <script src="js/gauge.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/speedtest.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

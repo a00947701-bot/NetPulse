@@ -1,0 +1,23 @@
+{
+  "name": "netpulse-speed-test",
+  "version": "1.0.0",
+  "description": "NetPulse Internet Speed Test - browser-based speed measurement tool.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "keywords": ["speed test","internet","network","ping","upload","download","express"],
+  "author": "NetPulse",
+  "license": "MIT",
+  "dependencies": {
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "express": "^4.18.4",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
